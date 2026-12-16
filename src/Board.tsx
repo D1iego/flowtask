@@ -1,3 +1,4 @@
+import { useLanguage } from "./Language";
 import { useState } from "react";
 import {
   DndContext,
@@ -19,6 +20,7 @@ type Actions = {
 };
 
 function Ticket({ task, edit, update, projects }: Actions & { task: Task }) {
+  const { tr, locale } = useLanguage();
   const { listeners, setNodeRef, isDragging } = useDraggable({ id: task.id });
   const late = !task.completed && task.due < day();
   return (
@@ -31,7 +33,7 @@ function Ticket({ task, edit, update, projects }: Actions & { task: Task }) {
           <i style={{ background: colors[task.project % colors.length] }} />
           {projects[task.project]}
         </span>
-        <span className="handle" {...listeners} title="Drag to move">
+        <span className="handle" {...listeners} title={tr("Drag to move")}>
           <GripVertical size={18} />
         </span>
       </div>
@@ -39,28 +41,28 @@ function Ticket({ task, edit, update, projects }: Actions & { task: Task }) {
         {task.title}
       </button>
       <div className="flex items-center justify-between gap-1">
-        <span className={"tag " + task.priority}>{task.priority}</span>
+        <span className={"tag " + task.priority}>{tr(task.priority)}</span>
         <span
           className={"flex gap-1 items-center " + (late ? "late" : "muted")}
         >
           <CalendarDays size={14} />
-          {late ? "Overdue · " : ""}
+          {late ? tr("Overdue ·") + " " : ""}
           {task.due === day()
-            ? "Today"
-            : new Date(task.due + "T12:00").toLocaleDateString("en-US", {
+            ? tr("Today")
+            : new Date(task.due + "T12:00").toLocaleDateString(locale, {
                 month: "short",
                 day: "numeric",
               })}
         </span>
       </div>
       <select
-        aria-label={"Move " + task.title}
+        aria-label={tr("Move") + " " + task.title}
         value={stage(task)}
         onChange={(e) => update(move(task, +e.target.value))}
       >
         {columns.map((s) => (
           <option key={s} value={s}>
-            {states[s]}
+            {tr(states[s])}
           </option>
         ))}
       </select>
@@ -72,6 +74,7 @@ function Lane({
   tasks,
   ...actions
 }: Actions & { s: number; tasks: Task[] }) {
+  const { tr } = useLanguage();
   const { isOver, setNodeRef } = useDroppable({ id: s });
   return (
     <section
@@ -80,12 +83,14 @@ function Lane({
     >
       <h2>
         <i />
-        {states[s]} <span>{tasks.length}</span>
+        {tr(states[s])} <span>{tasks.length}</span>
       </h2>
       {tasks.map((task) => (
         <Ticket key={task.id} task={task} {...actions} />
       ))}
-      {!tasks.length && <p className="text-center py-8">Drop tasks here</p>}
+      {!tasks.length && (
+        <p className="text-center py-8">{tr("Drop tasks here")}</p>
+      )}
     </section>
   );
 }
@@ -99,6 +104,7 @@ export default function Board({
   project: number;
   setProject: (p: number) => void;
 }) {
+  const { tr } = useLanguage();
   const [active, setActive] = useState<Task>();
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
@@ -108,18 +114,18 @@ export default function Board({
     <div>
       <div className="boardTools">
         <select
-          aria-label="Filter by project"
+          aria-label={tr("Filter by project")}
           value={project}
           onChange={(e) => setProject(+e.target.value)}
         >
-          <option value={-1}>All projects</option>
+          <option value={-1}>{tr("All projects")}</option>
           {actions.projects.map((p, i) => (
             <option value={i} key={p}>
               {p}
             </option>
           ))}
         </select>
-        <p>Drag by the grip or use the status menu to move tasks.</p>
+        <p>{tr("Drag by the grip or use the status menu to move tasks.")}</p>
       </div>
       <DndContext
         sensors={sensors}

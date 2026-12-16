@@ -4,7 +4,9 @@
 
 FlowTask reúne las tareas, los plazos y el avance de varios proyectos en un panel personal. Está desarrollado con React, TypeScript, Tailwind CSS, Recharts, dnd-kit y Supabase.
 
-Para probarlo sin registrarte, selecciona **Try demo workspace**. Abre **Kanban**, mueve una tarjeta a **Completed** y vuelve a **Dashboard** para ver cómo cambian los indicadores.
+Para probarlo sin registrarte, selecciona **Probar la demo**. Abre **Kanban**, mueve una tarjeta a **Completadas** y vuelve a **Resumen** para ver cómo cambian los indicadores.
+
+El selector **EN / ES** está junto al botón de modo oscuro. FlowTask usa el idioma del navegador al inicio y recuerda tu elección en ese dispositivo. Los nombres de los proyectos y las tareas se conservan en su idioma original.
 
 ![Panel de FlowTask en modo oscuro](dashboard-dark.png)
 

@@ -1,3 +1,4 @@
+import { useLanguage } from "./Language";
 import Calendar from "./Calendar";
 import Theme from "./Theme";
 import Projects from "./Projects";
@@ -41,6 +42,7 @@ export default function App({
   user: User | null;
   exit: () => Promise<void>;
 }) {
+  const { tr, locale, isSpanish, count } = useLanguage();
   const [workspace, setWorkspace] = useState(initial);
   const { projects, tasks } = workspace;
   const [saving, setSaving] = useState(false);
@@ -49,7 +51,9 @@ export default function App({
   const projectDialog = useRef<HTMLDialogElement>(null);
   const name = user
     ? String(
-        user.user_metadata?.display_name || user.email?.split("@")[0] || "User",
+        user.user_metadata?.display_name ||
+          user.email?.split("@")[0] ||
+          tr("User"),
       ).trim()
     : "Alex Morgan";
   const initials = name
@@ -92,13 +96,13 @@ export default function App({
     <div className="saveError" role="alert">
       {failure === "conflict" ? (
         <>
-          This workspace changed elsewhere. Your edit was not saved.{" "}
+          {tr("This workspace changed elsewhere. Your edit was not saved.")}{" "}
           <button className="underline" onClick={() => location.reload()}>
-            Reload latest version
+            {tr("Reload latest version")}
           </button>
         </>
       ) : (
-        "Could not save changes. Try again."
+        tr("Could not save changes. Try again.")
       )}
     </div>
   );
@@ -189,12 +193,12 @@ export default function App({
     <div inert={saving} className={menu ? "shell switched" : "shell"}>
       <button
         className="backdrop"
-        aria-label="Close navigation"
+        aria-label={tr("Close navigation")}
         onClick={() => toggle(false)}
       />
       <aside>
         <Logo />
-        <small>Workspace</small>
+        <small>{tr("Workspace")}</small>
         {nav.map((p, i) => {
           const Icon = [
             LayoutDashboard,
@@ -210,16 +214,16 @@ export default function App({
               onClick={() => go(p)}
             >
               <Icon />
-              {p}
+              {tr(p)}
               {i === 1 && <em>{tasks.filter((t) => !t.completed).length}</em>}
             </button>
           );
         })}
         <small className="flex justify-between items-center">
-          My projects
+          {tr("My projects")}
           <button
             className="newProject"
-            aria-label="New project"
+            aria-label={tr("New project")}
             onClick={() => manage()}
           >
             <Plus />
@@ -240,23 +244,28 @@ export default function App({
           <div>
             <b>{name}</b>
             <div className="muted text-xs mt-1">
-              {user ? "Personal workspace" : "Demo workspace"}
+              {user ? tr("Personal workspace") : tr("Demo workspace")}
             </div>
           </div>
         </div>
       </aside>
       <div className="content">
         <header>
-          <button aria-label="Toggle sidebar" onClick={() => toggle(!menu)}>
+          <button
+            aria-label={tr("Toggle sidebar")}
+            onClick={() => toggle(!menu)}
+          >
             <PanelLeft />
           </button>
-          <span className="crumb truncate">{page}</span>
+          <span className="crumb truncate">
+            {nav.includes(page) ? tr(page) : page}
+          </span>
           <label className="search">
             <Search />
             <input
               ref={input}
               type="search"
-              placeholder="Search tasks..."
+              placeholder={tr("Search tasks...")}
               value={query}
               onChange={(e) => {
                 if (!board) go("My tasks");
@@ -267,7 +276,7 @@ export default function App({
           </label>
           <Theme />
           <button
-            aria-label="Show overdue tasks"
+            aria-label={tr("Show overdue tasks")}
             className="relative"
             onClick={() => go("My tasks", 3)}
           >
@@ -277,8 +286,8 @@ export default function App({
           <span className="avatar">{initials}</span>
           <button
             className="exit"
-            aria-label={user ? "Sign out" : "Exit demo"}
-            title={user ? "Sign out" : "Exit demo"}
+            aria-label={user ? tr("Sign out") : tr("Exit demo")}
+            title={user ? tr("Sign out") : tr("Exit demo")}
             disabled={saving}
             onClick={exit}
           >
@@ -289,21 +298,32 @@ export default function App({
           {notice}
           {saving && (
             <div role="status" className="saving">
-              Saving…
+              {tr("Saving…")}
             </div>
           )}
           <div className="heading">
             <div>
-              <h1>{home ? `Welcome back, ${name.split(" ")[0]}!` : page}</h1>
+              <h1>
+                {home
+                  ? isSpanish
+                    ? `¡Hola, ${name.split(" ")[0]}!`
+                    : `Welcome back, ${name.split(" ")[0]}!`
+                  : nav.includes(page)
+                    ? tr(page)
+                    : page}
+              </h1>
               <p>
                 {home
-                  ? "Here’s what’s happening with your projects today."
+                  ? tr("Here’s what’s happening with your projects today.")
                   : portfolio
-                    ? projects.length +
-                      " projects · " +
-                      tasks.filter((t) => !t.completed).length +
-                      " open tasks"
-                    : new Date().toLocaleDateString("en-US", {
+                    ? count(projects.length, "project", "projects") +
+                      " · " +
+                      count(
+                        tasks.filter((t) => !t.completed).length,
+                        "open task",
+                        "open tasks",
+                      )
+                    : new Date().toLocaleDateString(locale, {
                         weekday: "long",
                         month: "long",
                         day: "numeric",
@@ -313,7 +333,7 @@ export default function App({
             {portfolio ? (
               <button className="primary" onClick={() => manage()}>
                 <Plus />
-                New project
+                {tr("New project")}
               </button>
             ) : (
               <button
@@ -334,7 +354,7 @@ export default function App({
                 }
               >
                 <Plus />
-                New task
+                {tr("New task")}
               </button>
             )}
           </div>
@@ -373,10 +393,10 @@ export default function App({
               <div className="tabletop">
                 <h2>
                   {home ? (
-                    "My tasks"
+                    tr("My tasks")
                   ) : cal ? (
                     <input
-                      aria-label="Select date"
+                      aria-label={tr("Select date")}
                       type="date"
                       value={date}
                       min="0001-01-01"
@@ -387,25 +407,25 @@ export default function App({
                       }}
                     />
                   ) : (
-                    shown.length + " tasks"
+                    count(shown.length, "task", "tasks")
                   )}
                 </h2>
                 {home ? (
                   <button className="link" onClick={() => go("My tasks")}>
-                    View all <ArrowRight size={16} />
+                    {tr("View all")} <ArrowRight size={16} />
                   </button>
                 ) : (
                   <label className="flex items-center gap-2">
                     <Settings2 size={16} />
                     <select
-                      aria-label="Task status"
+                      aria-label={tr("Task status")}
                       value={filter}
                       onChange={(e) => setFilter(+e.target.value)}
                     >
-                      <option value={-1}>All statuses</option>
+                      <option value={-1}>{tr("All statuses")}</option>
                       {states.map((s, i) => (
                         <option key={s} value={i}>
-                          {s}
+                          {tr(s)}
                         </option>
                       ))}
                     </select>
@@ -413,11 +433,11 @@ export default function App({
                 )}
               </div>
               <div className="row labels">
-                <span>Task name</span>
-                <span>Project</span>
-                <span>Priority</span>
-                <span>Due date</span>
-                <span>Status</span>
+                <span>{tr("Task name")}</span>
+                <span>{tr("Project")}</span>
+                <span>{tr("Priority")}</span>
+                <span>{tr("Due date")}</span>
+                <span>{tr("Status")}</span>
               </div>
               {shown.slice(0, home ? 5 : undefined).map((t) => (
                 <div className="row" key={t.id}>
@@ -425,8 +445,8 @@ export default function App({
                     <button
                       aria-label={
                         t.completed
-                          ? "Reopen " + t.title
-                          : "Complete " + t.title
+                          ? tr("Reopen") + " " + t.title
+                          : tr("Complete") + " " + t.title
                       }
                       onClick={() =>
                         update({ ...t, completed: t.completed ? "" : day() })
@@ -457,14 +477,14 @@ export default function App({
                     />
                     {projects[t.project]}
                   </button>
-                  <span className={"tag " + t.priority}>{t.priority}</span>
+                  <span className={"tag " + t.priority}>{tr(t.priority)}</span>
                   <span className="due">
                     {t.due === day()
-                      ? "Today"
+                      ? tr("Today")
                       : t.due === day(1)
-                        ? "Tomorrow"
+                        ? tr("Tomorrow")
                         : new Date(t.due + "T12:00").toLocaleDateString(
-                            "en-US",
+                            locale,
                             {
                               month: "short",
                               day: "numeric",
@@ -476,10 +496,10 @@ export default function App({
                     onClick={() => edit(t)}
                   >
                     <i />
-                    {states[status(t)]}
+                    {tr(states[status(t)])}
                   </button>
                   <button
-                    aria-label={"Edit " + t.title}
+                    aria-label={tr("Edit") + " " + t.title}
                     onClick={() => edit(t)}
                   >
                     <ChevronRight size={16} color="#939bae" />
@@ -487,7 +507,7 @@ export default function App({
                 </div>
               ))}
               {!shown.length && (
-                <p className="p-8 text-center">No tasks found.</p>
+                <p className="p-8 text-center">{tr("No tasks found.")}</p>
               )}
             </section>
           )}
@@ -503,14 +523,14 @@ export default function App({
           <div className="flex justify-between">
             <h2>
               {deleting
-                ? "Delete project"
+                ? tr("Delete project")
                 : editing < 0
-                  ? "New project"
-                  : "Rename project"}
+                  ? tr("New project")
+                  : tr("Rename project")}
             </h2>
             <button
               type="button"
-              aria-label="Cancel"
+              aria-label={tr("Cancel")}
               onClick={() => projectDialog.current?.close()}
             >
               <X />
@@ -519,11 +539,12 @@ export default function App({
           {deleting ? (
             <>
               <p className="break-words">
-                Remove <b>{projects[editing]}</b> from your workspace?
+                {tr("Remove")} <b>{projects[editing]}</b>{" "}
+                {tr("from your workspace?")}
               </p>
               {affected > 0 && (
                 <label>
-                  Move {affected} {affected === 1 ? "task" : "tasks"} to
+                  {tr("Move")} {count(affected, "task", "tasks")} {tr("to")}
                   <select
                     value={target}
                     onChange={(e) => setTarget(+e.target.value)}
@@ -543,7 +564,7 @@ export default function App({
           ) : (
             <>
               <label>
-                Project name
+                {tr("Project name")}
                 <input
                   required
                   maxLength={38}
@@ -553,7 +574,7 @@ export default function App({
               </label>
               {taken && (
                 <div role="alert" className="late">
-                  This name is already in use.
+                  {tr("This name is already in use.")}
                 </div>
               )}
             </>
@@ -565,11 +586,11 @@ export default function App({
           >
             {deleting
               ? affected
-                ? "Move tasks and delete"
-                : "Delete project"
+                ? tr("Move tasks and delete")
+                : tr("Delete project")
               : editing < 0
-                ? "Create project"
-                : "Save changes"}
+                ? tr("Create project")
+                : tr("Save changes")}
           </button>
         </form>
       </dialog>
@@ -592,19 +613,19 @@ export default function App({
             <div className="flex justify-between">
               <h2>
                 {tasks.some((t) => t.id === draft.id)
-                  ? "Edit task"
-                  : "New task"}
+                  ? tr("Edit task")
+                  : tr("New task")}
               </h2>
               <button
                 type="button"
-                aria-label="Close"
+                aria-label={tr("Close")}
                 onClick={() => dialog.current?.close()}
               >
                 <X />
               </button>
             </div>
             <label>
-              Task name
+              {tr("Task name")}
               <input
                 required
                 pattern=".*\S.*"
@@ -614,7 +635,7 @@ export default function App({
               />
             </label>
             <label>
-              Project
+              {tr("Project")}
               <select
                 value={draft.project}
                 onChange={(e) => edit({ ...draft, project: +e.target.value })}
@@ -627,18 +648,20 @@ export default function App({
               </select>
             </label>
             <label>
-              Priority
+              {tr("Priority")}
               <select
                 value={draft.priority}
                 onChange={(e) => edit({ ...draft, priority: e.target.value })}
               >
                 {priorities.map((p) => (
-                  <option key={p}>{p}</option>
+                  <option key={p} value={p}>
+                    {tr(p)}
+                  </option>
                 ))}
               </select>
             </label>
             <label>
-              Due date
+              {tr("Due date")}
               <input
                 required
                 type="date"
@@ -647,21 +670,21 @@ export default function App({
               />
             </label>
             <label>
-              Status
+              {tr("Status")}
               <select
                 value={stage(draft)}
                 onChange={(e) => edit(move(draft, +e.target.value))}
               >
                 {columns.map((i) => (
                   <option key={i} value={i}>
-                    {states[i]}
+                    {tr(states[i])}
                   </option>
                 ))}
               </select>
             </label>
             {notice}
             <button disabled={saving} className="primary justify-center">
-              Save task
+              {tr("Save task")}
             </button>
           </form>
         )}

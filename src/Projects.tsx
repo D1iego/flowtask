@@ -1,3 +1,4 @@
+import { useLanguage } from "./Language";
 import { useState } from "react";
 import {
   Columns3,
@@ -25,6 +26,7 @@ export default function Projects({
   rename,
   remove,
 }: Props) {
+  const { tr, locale, count } = useLanguage();
   const [order, sort] = useState("default");
   const [filter, setFilter] = useState("all");
   const today = day();
@@ -47,7 +49,8 @@ export default function Projects({
             ? p.total > 0 && !p.due
             : !!p.due),
     );
-  if (order === "name") rows.sort((a, b) => a.name.localeCompare(b.name));
+  if (order === "name")
+    rows.sort((a, b) => a.name.localeCompare(b.name, locale));
   if (order === "progress") rows.sort((a, b) => b.progress - a.progress);
   if (order === "due")
     rows.sort((a, b) => (a.due || "z").localeCompare(b.due || "z"));
@@ -61,19 +64,19 @@ export default function Projects({
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
             >
-              {f}
+              {tr(f)}
             </button>
           ))}
         </div>
         <select
           value={order}
-          aria-label="Sort projects"
+          aria-label={tr("Sort projects")}
           onChange={(e) => sort(e.target.value)}
         >
-          <option value="default">Project order</option>
-          <option value="name">Name A–Z</option>
-          <option value="progress">Most progress</option>
-          <option value="due">Earliest due date</option>
+          <option value="default">{tr("Project order")}</option>
+          <option value="name">{tr("Name A–Z")}</option>
+          <option value="progress">{tr("Most progress")}</option>
+          <option value="due">{tr("Earliest due date")}</option>
         </select>
       </div>
       <div className="portfolio">
@@ -92,16 +95,16 @@ export default function Projects({
                   {name}
                 </button>
                 <button
-                  aria-label={"Rename " + name}
-                  title="Rename project"
+                  aria-label={tr("Rename") + " " + name}
+                  title={tr("Rename project")}
                   onClick={() => rename(i)}
                 >
                   <Pencil />
                 </button>
                 {projects.length > 1 && (
                   <button
-                    aria-label={"Delete " + name}
-                    title="Delete project"
+                    aria-label={tr("Delete") + " " + name}
+                    title={tr("Delete project")}
                     onClick={() => remove(i)}
                   >
                     <Trash2 />
@@ -110,7 +113,8 @@ export default function Projects({
               </div>
               <div className="flex justify-between mt-7 mb-2">
                 <span>
-                  {done} of {total} tasks completed
+                  {done} {tr("of")}{" "}
+                  {count(total, "task completed", "tasks completed")}
                 </span>
                 <b>{progress}%</b>
               </div>
@@ -119,32 +123,35 @@ export default function Projects({
               </div>
               <div className="flex items-center gap-2 mt-4">
                 {late > 0 ? (
-                  <span className="tag High">{late} overdue</span>
+                  <span className="tag High">
+                    {count(late, "overdue task", "overdue tasks")}
+                  </span>
                 ) : due ? (
                   <>
                     <CalendarDays size={16} />{" "}
                     {due === today
-                      ? "Due today"
-                      : "Next due " +
-                        new Date(due + "T12:00").toLocaleDateString("en-US", {
+                      ? tr("Due today")
+                      : tr("Next due") +
+                        " " +
+                        new Date(due + "T12:00").toLocaleDateString(locale, {
                           month: "short",
                           day: "numeric",
                         })}
                   </>
                 ) : total ? (
-                  <span className="tag Low">All tasks complete</span>
+                  <span className="tag Low">{tr("All tasks complete")}</span>
                 ) : (
-                  "No tasks yet"
+                  tr("No tasks yet")
                 )}
               </div>
               <div className="cardActions">
                 <button onClick={() => open(name)}>
                   <ListChecks />
-                  View tasks
+                  {tr("View tasks")}
                 </button>
                 <button onClick={() => board(i)}>
                   <Columns3 />
-                  Open board
+                  {tr("Open board")}
                 </button>
               </div>
             </article>
@@ -152,7 +159,9 @@ export default function Projects({
         })}
       </div>
       {!rows.length && (
-        <div className="card text-center">No projects match this filter.</div>
+        <div className="card text-center">
+          {tr("No projects match this filter.")}
+        </div>
       )}
     </>
   );

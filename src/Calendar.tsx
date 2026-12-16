@@ -1,3 +1,4 @@
+import { useLanguage } from "./Language";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { colors, day, status, type Task } from "./data";
 import "./calendar.css";
@@ -17,6 +18,7 @@ function key(d: Date) {
   ].join("-");
 }
 export default function Calendar({ tasks, selected, select, filter }: Props) {
+  const { tr, locale, count } = useLanguage();
   const current = new Date(selected + "T12:00:00");
   const today = day();
   const first = new Date(current);
@@ -41,24 +43,24 @@ export default function Calendar({ tasks, selected, select, filter }: Props) {
     select(key(date));
   }
   return (
-    <section className="card month" aria-label="Monthly calendar">
+    <section className="card month" aria-label={tr("Monthly calendar")}>
       <div className="monthNav">
         <h2 aria-live="polite">
-          {current.toLocaleDateString("en-US", {
+          {current.toLocaleDateString(locale, {
             month: "long",
             year: "numeric",
           })}
         </h2>
-        <button onClick={() => select(today)}>Today</button>
+        <button onClick={() => select(today)}>{tr("Today")}</button>
         <button
-          aria-label="Previous month"
+          aria-label={tr("Previous month")}
           disabled={selected.startsWith("0001-01")}
           onClick={() => shift(-1)}
         >
           <ChevronLeft />
         </button>
         <button
-          aria-label="Next month"
+          aria-label={tr("Next month")}
           disabled={selected.startsWith("9999-12")}
           onClick={() => shift(1)}
         >
@@ -66,7 +68,15 @@ export default function Calendar({ tasks, selected, select, filter }: Props) {
         </button>
       </div>
       <div className="days">
-        {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
+        {[
+          tr("Mon"),
+          tr("Tue"),
+          tr("Wed"),
+          tr("Thu"),
+          tr("Fri"),
+          tr("Sat"),
+          tr("Sun"),
+        ].map((d) => (
           <span key={d}>{d}</span>
         ))}
         {Array.from({ length }, (_, i) => {
@@ -75,7 +85,7 @@ export default function Calendar({ tasks, selected, select, filter }: Props) {
           const iso = key(date);
           const list = byDate.get(iso) ?? [];
           const late = list.filter((t) => status(t) === 3).length;
-          const label = date.toLocaleDateString("en-US", { dateStyle: "long" });
+          const label = date.toLocaleDateString(locale, { dateStyle: "long" });
           return (
             <button
               key={iso}
@@ -83,7 +93,11 @@ export default function Calendar({ tasks, selected, select, filter }: Props) {
               aria-current={iso === today ? "date" : undefined}
               disabled={date.getFullYear() < 1 || date.getFullYear() > 9999}
               aria-label={
-                label + ", " + list.length + " tasks, " + late + " overdue"
+                label +
+                ", " +
+                count(list.length, "task", "tasks") +
+                ", " +
+                count(late, "overdue task", "overdue tasks")
               }
               onClick={() => select(iso)}
               className={
@@ -116,7 +130,9 @@ export default function Calendar({ tasks, selected, select, filter }: Props) {
                       </div>
                     ))}
                     {list.length > 2 && (
-                      <span className="muted">+{list.length - 2} more</span>
+                      <span className="muted">
+                        +{list.length - 2} {tr("more")}
+                      </span>
                     )}
                   </div>
                 </>

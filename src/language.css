@@ -1,0 +1,50 @@
+.preferences,
+.languages {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+}
+.languages {
+  gap: 2px;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  padding: 2px;
+  border-radius: 9px;
+}
+.languages button {
+  font-size: 11px;
+  font-weight: 650;
+  border-radius: 6px;
+  min-width: 30px;
+  min-height: 28px;
+}
+.languages button:hover {
+  background: #8477ff26;
+}
+.languages button[aria-pressed="true"] {
+  background: #5946da;
+  color: white;
+}
+@media (max-width: 720px) {
+  header {
+    gap: 6px;
+    padding: 0 9px;
+  }
+  .preferences {
+    gap: 5px;
+  }
+  .languages button {
+    min-width: 25px;
+  }
+  header .search,
+  header .search input {
+    min-width: 0;
+  }
+}
+.entrybody form {
+  grid-template-columns: minmax(0, 1fr);
+}
+.entrybody input {
+  width: 100%;
+  min-width: 0;
+}

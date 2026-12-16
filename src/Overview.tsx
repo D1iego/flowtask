@@ -1,3 +1,4 @@
+import { useLanguage } from "./Language";
 import { useState } from "react";
 import {
   AreaChart,
@@ -21,13 +22,14 @@ export default function Overview({
   tasks: Task[];
   filter: (s: number) => void;
 }) {
+  const { tr, locale } = useLanguage();
   const [period, setPeriod] = useState(7);
   const series = Array.from({ length: period }, (_, i) => {
     const date = day(i - period + 1);
     return {
       date,
       label: new Date(date + "T12:00").toLocaleDateString(
-        "en-US",
+        locale,
         period === 7
           ? { weekday: "short" }
           : { month: "short", day: "numeric" },
@@ -38,7 +40,7 @@ export default function Overview({
   });
   const groups = [2, 1, 4, 0, 3].map((s) => ({
     s,
-    name: states[s],
+    name: tr(states[s]),
     value: tasks.filter((t) => status(t) === s).length,
     color: s === 2 ? "#6857ef" : s === 1 ? "#54a7fc" : palette[s],
   }));
@@ -65,7 +67,7 @@ export default function Overview({
                 >
                   <Icon size={19} />
                 </span>
-                {s < 0 ? "Total tasks" : states[s]}
+                {s < 0 ? tr("Total tasks") : tr(states[s])}
               </div>
               <div className="flex items-center justify-between mt-3">
                 <strong>{values[9].v}</strong>
@@ -104,24 +106,24 @@ export default function Overview({
       <div className="charts">
         <section className="card">
           <div className="flex justify-between items-center">
-            <h2>Task activity</h2>
+            <h2>{tr("Task activity")}</h2>
             <select
-              aria-label="Activity period"
+              aria-label={tr("Activity period")}
               value={period}
               onChange={(e) => setPeriod(+e.target.value)}
             >
-              <option value="7">Last 7 days</option>
-              <option value="14">Last 14 days</option>
+              <option value="7">{tr("Last 7 days")}</option>
+              <option value="14">{tr("Last 14 days")}</option>
             </select>
           </div>
           <div className="flex gap-5 my-4 text-xs muted">
             <span>
               <i style={{ background: "var(--line)" }} />
-              Completed
+              {tr("Completed")}
             </span>
             <span>
               <i style={{ background: "#53b9ef" }} />
-              Created
+              {tr("Created")}
             </span>
           </div>
           <ResponsiveContainer width="100%" height={185}>
@@ -167,6 +169,7 @@ export default function Overview({
               />
               <Area
                 dataKey="Created"
+                name={tr("Created")}
                 stroke="#53b9ef"
                 strokeDasharray="5 5"
                 type="monotone"
@@ -175,6 +178,7 @@ export default function Overview({
               />
               <Area
                 dataKey="Completed"
+                name={tr("Completed")}
                 stroke="var(--line)"
                 type="monotone"
                 strokeWidth={3}
@@ -184,7 +188,7 @@ export default function Overview({
           </ResponsiveContainer>
         </section>
         <section className="card">
-          <h2>Task status</h2>
+          <h2>{tr("Task status")}</h2>
           <div className="donut">
             <div className="relative grid place-items-center">
               <PieChart width={180} height={180}>
@@ -207,7 +211,7 @@ export default function Overview({
               </PieChart>
               <div className="absolute text-center pointer-events-none">
                 <strong>{tasks.length}</strong>
-                <div className="muted text-xs">Total tasks</div>
+                <div className="muted text-xs">{tr("Total tasks")}</div>
               </div>
             </div>
             <div className="grow">

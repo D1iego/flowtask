@@ -1,3 +1,4 @@
+import { useLanguage } from "./Language";
 import { linkError } from "./cloud";
 import Theme from "./Theme";
 import { useEffect, useState, type FormEvent } from "react";
@@ -20,15 +21,17 @@ import "./access.css";
 
 import { Logo } from "./Logo";
 function Preview() {
+  const { tr } = useLanguage();
   return (
     <div className="showcase" aria-hidden>
       <div className="sample">
         <div className="flex items-center gap-3">
-          <Columns3 size={19} color="#6554eb" /> Website redesign{" "}
-          <ChevronRight size={15} /> <span className="muted">Board</span>
+          <Columns3 size={19} color="#6554eb" /> {tr("Website redesign")}{" "}
+          <ChevronRight size={15} />{" "}
+          <span className="muted">{tr("Board")}</span>
         </div>
         <div className="samplegrid">
-          {["To do", "In progress", "Completed"].map((label, i) => (
+          {[tr("To do"), tr("In progress"), tr("Completed")].map((label, i) => (
             <div key={label}>
               <b>
                 <i
@@ -37,9 +40,9 @@ function Preview() {
                 {label}
               </b>
               {[
-                ["Write hero copy", "Design icons"],
-                ["Build homepage", "Review layouts"],
-                ["Choose colors", "Create sitemap"],
+                [tr("Write hero copy"), tr("Design icons")],
+                [tr("Build homepage"), tr("Review layouts")],
+                [tr("Choose colors"), tr("Create sitemap")],
               ][i].map((title, j) => (
                 <div key={title} className="samplecard">
                   {i === 1 && !j && (
@@ -50,7 +53,7 @@ function Preview() {
                     </div>
                   )}
                   <span className={"tag " + (j ? "Medium" : "Low")}>
-                    {j ? "Design" : "Website"}
+                    {j ? tr("Design") : tr("Website")}
                   </span>
                   <div className="my-3">{title}</div>
                   <div className="flex items-center justify-between muted">
@@ -69,8 +72,8 @@ function Preview() {
           ))}
         </div>
       </div>
-      <div className="pitch">Every project in view.</div>
-      <div>Plan your week, move tasks and track progress.</div>
+      <div className="pitch">{tr("Every project in view.")}</div>
+      <div>{tr("Plan your week, move tasks and track progress.")}</div>
     </div>
   );
 }
@@ -91,6 +94,7 @@ function Login({
   reset: boolean;
   finish: () => void;
 }) {
+  const { tr } = useLanguage();
   const [mode, switchTo] = useState<Mode>(reset ? "reset" : "login");
   const [message, tell] = useState(""),
     [error, fail] = useState(
@@ -192,25 +196,27 @@ function Login({
           <Theme />
         </div>
         <div className="entrybody">
-          <h1>{cloud ? titles[mode] : "Explore FlowTask"}</h1>
+          <h1>{cloud ? tr(titles[mode]) : tr("Explore FlowTask")}</h1>
           <p>
             {!cloud
-              ? "Try a sample workspace with four projects. Changes stay in this browser."
+              ? tr(
+                  "Try a sample workspace with four projects. Changes stay in this browser.",
+                )
               : resend
-                ? "Enter the email you used to create your account."
+                ? tr("Enter the email you used to create your account.")
                 : signup
-                  ? "Start your personal workspace."
+                  ? tr("Start your personal workspace.")
                   : forgot
-                    ? "Enter your email to get a reset link."
+                    ? tr("Enter your email to get a reset link.")
                     : reset
-                      ? "Use at least eight characters."
-                      : "Sign in to your workspace."}
+                      ? tr("Use at least eight characters.")
+                      : tr("Sign in to your workspace.")}
           </p>
           {cloud && (
             <form key={mode} onSubmit={submit}>
               {signup && (
                 <label>
-                  Full name
+                  {tr("Full name")}
                   <input
                     autoComplete="name"
                     name="name"
@@ -223,7 +229,7 @@ function Login({
               )}
               {!reset && (
                 <label>
-                  Email address
+                  {tr("Email address")}
                   <input
                     name="email"
                     value={emailValue}
@@ -231,14 +237,14 @@ function Login({
                     autoComplete="email"
                     type="email"
                     required
-                    placeholder="you@example.com"
+                    placeholder={tr("you@example.com")}
                   />
                 </label>
               )}
               {!forgot && !resend && (
                 <div className="pass">
                   <label>
-                    Password
+                    {tr("Password")}
                     <input
                       name="password"
                       type={visible ? "text" : "password"}
@@ -249,13 +255,15 @@ function Login({
                       minLength={mode === "login" ? 1 : 8}
                       placeholder={
                         mode === "login"
-                          ? "Enter your password"
-                          : "At least 8 characters"
+                          ? tr("Enter your password")
+                          : tr("At least 8 characters")
                       }
                     />
                   </label>
                   <button
-                    aria-label={visible ? "Hide password" : "Show password"}
+                    aria-label={
+                      visible ? tr("Hide password") : tr("Show password")
+                    }
                     type="button"
                     onClick={() => show(!visible)}
                   >
@@ -271,7 +279,7 @@ function Login({
                     type="button"
                     onClick={() => change("resend")}
                   >
-                    Resend confirmation
+                    {tr("Resend confirmation")}
                   </button>
                   <button
                     className="link justify-self-end"
@@ -279,36 +287,36 @@ function Login({
                     type="button"
                     onClick={() => change("forgot")}
                   >
-                    Forgot password?
+                    {tr("Forgot password?")}
                   </button>
                 </div>
               )}
               {error && (
                 <div role="alert" className="late">
-                  {error}
+                  {tr(error)}
                 </div>
               )}
-              {message && <div role="status">{message}</div>}
+              {message && <div role="status">{tr(message)}</div>}
               <button disabled={busy} className="primary justify-center">
                 {busy
-                  ? "Please wait…"
+                  ? tr("Please wait…")
                   : resend
-                    ? "Send confirmation link"
+                    ? tr("Send confirmation link")
                     : signup
-                      ? "Create account"
+                      ? tr("Create account")
                       : forgot
-                        ? "Send reset link"
+                        ? tr("Send reset link")
                         : reset
-                          ? "Save password"
-                          : "Sign in"}{" "}
+                          ? tr("Save password")
+                          : tr("Sign in")}{" "}
                 <ArrowRight />
               </button>
               {!reset && (
                 <div className="text-center muted">
                   {mode === "login"
-                    ? "New to FlowTask? "
+                    ? tr("New to FlowTask?") + " "
                     : signup
-                      ? "Already registered? "
+                      ? tr("Already registered?") + " "
                       : ""}
                   <button
                     type="button"
@@ -318,7 +326,9 @@ function Login({
                       change(mode === "login" ? "signup" : "login")
                     }
                   >
-                    {mode === "login" ? "Create account" : "Back to sign in"}
+                    {mode === "login"
+                      ? tr("Create account")
+                      : tr("Back to sign in")}
                   </button>
                 </div>
               )}
@@ -334,13 +344,13 @@ function Login({
                 onClick={enter}
               >
                 <LayoutDashboard />
-                Try demo workspace
+                {tr("Try demo workspace")}
               </button>
               <div className="privacy">
                 <LockKeyhole size={14} />
                 {cloud
-                  ? "Demo data stays on this device."
-                  : "Cloud sign-in is unavailable in this demo."}
+                  ? tr("Demo data stays on this device.")
+                  : tr("Cloud sign-in is unavailable in this demo.")}
               </div>
             </>
           )}
@@ -358,6 +368,7 @@ function WorkspaceLoader({
   user: User | null;
   exit: () => Promise<void>;
 }) {
+  const { tr } = useLanguage();
   const [initial, set] = useState<Workspace>(),
     [error, fail] = useState(false),
     [attempt, retry] = useState(0);
@@ -381,7 +392,7 @@ function WorkspaceLoader({
       <div className="grid place-content-center min-h-screen gap-4">
         {error ? (
           <>
-            <p role="alert">Could not load the workspace.</p>
+            <p role="alert">{tr("Could not load the workspace.")}</p>
             <button
               className="primary"
               onClick={() => {
@@ -389,12 +400,12 @@ function WorkspaceLoader({
                 retry(attempt + 1);
               }}
             >
-              Retry
+              {tr("Retry")}
             </button>
-            <button onClick={exit}>Back to sign in</button>
+            <button onClick={exit}>{tr("Back to sign in")}</button>
           </>
         ) : (
-          "Loading your workspace…"
+          tr("Loading your workspace…")
         )}
       </div>
     );
@@ -402,6 +413,7 @@ function WorkspaceLoader({
 }
 
 export default function Access() {
+  const { tr } = useLanguage();
   const [user, setUser] = useState<User | null | undefined>(
     cloud ? undefined : null,
   );
@@ -438,7 +450,7 @@ export default function Access() {
       const { error } = await cloud.auth.signOut({ scope: "local" });
       if (error) {
         window.alert(
-          "Could not sign out. Check your connection and try again.",
+          tr("Could not sign out. Check your connection and try again."),
         );
         return;
       }
