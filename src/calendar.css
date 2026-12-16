@@ -1,0 +1,113 @@
+.month {
+  padding: 0;
+  overflow: hidden;
+}
+.monthNav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 20px;
+}
+.monthNav h2 {
+  margin-right: auto;
+}
+.monthNav button {
+  border: 1px solid var(--border);
+  min-height: 34px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border-top: 1px solid var(--border);
+}
+.days > span {
+  text-align: center;
+  padding: 10px 0;
+  background: var(--subtle);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 550;
+}
+.days > button {
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 105px;
+  padding: 7px;
+  font-size: 12px;
+}
+.days .otherMonth {
+  background: var(--subtle);
+  color: var(--muted);
+}
+.days > button:hover,
+.days > button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--line) 11%, var(--surface));
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.dateNumber {
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+}
+.days button[aria-current="date"] .dateNumber {
+  background: #5847dc;
+  color: white;
+}
+.dayTasks {
+  width: 100%;
+  text-align: left;
+  line-height: 21px;
+}
+.dayTasks div {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.dayTasks i {
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+}
+.dayCount {
+  display: none;
+}
+@media (max-width: 720px) {
+  .monthNav {
+    padding: 12px 9px;
+    gap: 5px;
+  }
+  .monthNav button {
+    padding: 4px;
+  }
+  .monthNav h2 {
+    font-size: 14px;
+  }
+  .days > button {
+    min-height: 56px;
+    align-items: center;
+    padding: 4px 0;
+  }
+  .dayCount {
+    display: block;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .dayTasks {
+    display: none;
+  }
+  .tabletop:has(input[type="date"]) {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}

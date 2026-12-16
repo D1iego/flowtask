@@ -1,0 +1,12 @@
+node_modules
+dist
+.env*
+!.env.example
+.vercel
+
+# Local screenshots and Supabase CLI scaffolding
+/*.png
+!/dashboard-dark.png
+!/calendar.png
+/supabase/*
+!/supabase/migrations/

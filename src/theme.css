@@ -1,0 +1,297 @@
+:root {
+  --ink: #192037;
+  --muted: #525e75;
+  --surface: white;
+  --subtle: #f3f5fa;
+  --line: #6857ef;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edf1ff;
+  --muted: #b6c1d9;
+  --surface: #191f30;
+  --border: #30394e;
+  --subtle: #232b41;
+  --line: #a296ff;
+  --accent: #b3a8ff;
+  background: #101523;
+  color: var(--ink);
+}
+.themeToggle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.themeToggle:hover {
+  background: var(--subtle);
+}
+.primary {
+  background: #5544d6;
+}
+.primary.danger {
+  background: #b12d42;
+  color: white;
+}
+.primary.danger:hover {
+  background: #982138;
+}
+[data-theme="dark"]
+  :is(
+    header,
+    aside,
+    .card,
+    .ticket,
+    dialog,
+    .access,
+    kbd,
+    .lane h2 span,
+    .samplecard
+  ) {
+  background: var(--surface);
+  border-color: var(--border);
+}
+[data-theme="dark"]
+  :is(
+    .logo,
+    h1,
+    h2,
+    .crumb,
+    strong,
+    .donut b,
+    .ticket,
+    .pitch,
+    .entrybody label
+  ) {
+  color: var(--ink);
+}
+[data-theme="dark"]
+  :is(.labels, .search, .sample, em, form input, select, .tabletop input) {
+  background: var(--subtle);
+  border-color: var(--border);
+}
+[data-theme="dark"]
+  :is(form input, select, .tabletop input, .sample, .search input) {
+  color: var(--ink);
+}
+[data-theme="dark"]
+  :is(
+    header,
+    small,
+    aside button,
+    p,
+    .muted,
+    .privacy,
+    .donut,
+    .labels,
+    .stat,
+    .project,
+    .projectName,
+    .handle,
+    .due,
+    .pass button,
+    .showcase
+  ) {
+  color: var(--muted);
+}
+[data-theme="dark"] input::placeholder {
+  color: #a4afc9;
+}
+[data-theme="dark"] :is(.row, .guest, .profile) {
+  border-color: var(--border);
+}
+[data-theme="dark"] :is(aside button:hover, aside .active, .avatar) {
+  background: #332e5a;
+  color: #c7bdff;
+}
+[data-theme="dark"] .stat:hover {
+  border-color: #8980c7;
+}
+[data-theme="dark"] .stat .icon,
+[data-theme="dark"] .projectCard .icon {
+  filter: brightness(1.45);
+}
+[data-theme="dark"] :is(.High, .s3, .saveError) {
+  color: #ff9eae;
+  background: #492735;
+}
+[data-theme="dark"] .Medium {
+  color: #ffcf80;
+  background: #493620;
+}
+[data-theme="dark"] :is(.Low, .s2) {
+  color: #62dfb9;
+  background: #163b38;
+}
+[data-theme="dark"] .s1 {
+  color: #94baff;
+  background: #223960;
+}
+[data-theme="dark"] .s0 {
+  color: #d1d9ef;
+  background: #30384c;
+}
+[data-theme="dark"] .s4 {
+  color: #d1adff;
+  background: #392c54;
+}
+[data-theme="dark"] .lane {
+  background: color-mix(in srgb, currentColor 6%, #111625);
+}
+[data-theme="dark"] .lane h2 {
+  color: inherit;
+}
+[data-theme="dark"] .lane.target {
+  background: #363064;
+}
+[data-theme="dark"] .late {
+  color: #ffa3b4;
+}
+[data-theme="dark"] .showcase {
+  background:
+    radial-gradient(ellipse at 90% 95%, #233d65, transparent 75%),
+    linear-gradient(130deg, #41376d, #24294d);
+}
+[data-theme="dark"] dialog::backdrop {
+  background: #060918aa;
+}
+[data-theme="dark"] .primary {
+  background: #6051df;
+}
+[data-theme="dark"] .primary:hover {
+  background: #5142cf;
+}
+[data-theme="dark"] .primary.danger {
+  background: #b12d42;
+}
+.portfolioTools,
+.cardActions,
+.cardActions button {
+  display: flex;
+  align-items: center;
+}
+.portfolioTools,
+.cardActions {
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.portfolioTools button {
+  padding: 8px 13px;
+  border-radius: 8px;
+  text-transform: capitalize;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.portfolioTools button[aria-pressed="true"],
+.portfolioTools button:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+.portfolio {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 335px), 1fr));
+  gap: 20px;
+}
+.projectCard {
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+}
+.projectCard > div:first-child {
+  flex: 1;
+}
+.projectCard .icon {
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+.projectCard b,
+.projectTitle {
+  color: var(--ink);
+}
+.projectTitle {
+  flex: 1;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.3px;
+}
+.projectCard button svg {
+  width: 16px;
+  height: 16px;
+}
+.projectCard button[title] {
+  padding: 5px;
+}
+.track {
+  height: 7px;
+  background: var(--subtle);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.track div {
+  height: 100%;
+  border-radius: inherit;
+}
+.cardActions {
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+  padding-top: 16px;
+}
+.cardActions button {
+  gap: 7px;
+  font-weight: 550;
+}
+.cardActions button:last-child {
+  color: var(--accent);
+}
+.project,
+.ticket,
+.projectName,
+dialog p {
+  overflow-wrap: anywhere;
+}
+header .search {
+  flex-shrink: 0;
+}
+@media (max-width: 720px) {
+  header .search {
+    flex-shrink: 1;
+  }
+  .portfolioTools button {
+    padding: 8px 7px;
+    font-size: 12px;
+  }
+  .portfolioTools > div {
+    gap: 0;
+  }
+  .projectCard {
+    padding: 16px;
+  }
+  .projectTitle {
+    font-size: 14px;
+  }
+  .themeToggle {
+    width: 24px;
+  }
+  .cardActions {
+    gap: 4px;
+  }
+}
+@media (max-width: 460px) {
+  header .avatar {
+    display: none;
+  }
+}
+
+@media (min-width: 760px) and (max-width: 1640px) {
+  .portfolio:has(> article:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
