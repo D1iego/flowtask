@@ -1,6 +1,10 @@
 # FlowTask
 
-Gestor personal de proyectos con React, TypeScript, Tailwind, Recharts, dnd-kit y Supabase.
+[**Abrir FlowTask en Vercel**](https://flowtask-lac.vercel.app/) · [Pruebas y compilación](https://github.com/D1iego/flowtask/actions/workflows/checks.yml)
+
+FlowTask reúne las tareas, los plazos y el avance de varios proyectos en un panel personal. Está desarrollado con React, TypeScript, Tailwind CSS, Recharts, dnd-kit y Supabase.
+
+Para probarlo sin registrarte, selecciona **Try demo workspace**. Abre **Kanban**, mueve una tarjeta a **Completed** y vuelve a **Dashboard** para ver cómo cambian los indicadores.
 
 ![Panel de FlowTask en modo oscuro](dashboard-dark.png)
 
@@ -19,14 +23,14 @@ npm ci
 npm run dev
 ```
 
-Abre http://localhost:3000. Sin configuración puedes explorar la demo. Para habilitar cuentas en una copia del repositorio, configura la URL del proyecto y su clave publicable en .env. El ZIP personal ya incluye ese archivo. Para usar otra instancia copia .env.example a .env y aplica una sola vez la migración que está en supabase/migrations. Las variables VITE_ se incorporan al navegador. No uses una clave secret o service_role.
+Abre http://localhost:3000. Sin configuración puedes explorar la demo. Para habilitar cuentas en una copia del repositorio, configura la URL del proyecto y su clave publicable en .env. Para usar otra instancia copia .env.example a .env y aplica una sola vez la migración que está en supabase/migrations. Las variables VITE_ se incorporan al navegador. No uses una clave secret o service_role.
 
 ## Probar la aplicación
 
 - Selecciona Try demo workspace para usar las 48 tareas de ejemplo sin una cuenta. La demo actualiza solo el almacenamiento local del navegador. Si hay tareas de la versión anterior, las recupera la primera vez que entras.
 - Para una cuenta personal usa Create account con un correo del equipo de Supabase, confirma el enlace en el mismo navegador donde está abierta la app y entra con Sign in. El icono de salida está junto al avatar.
 - Crea un proyecto con el signo + junto a My projects, crea una tarea y muévela en Kanban. También puedes elegir su estado con el teclado desde el selector de cada tarjeta. Recarga para verificar la persistencia.
-- El HTML independiente está pensado para probar la demo. Usa el servidor de desarrollo para el registro, la confirmación y la recuperación de contraseña.
+- La demo guarda los cambios en este navegador. Los usuarios registrados pueden recuperar sus proyectos desde otro dispositivo.
 
 ## Enlaces de correo
 
